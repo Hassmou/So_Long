@@ -6,78 +6,87 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:30:53 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/03 11:35:02 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/03 18:35:25 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// #include "so_long.h"
-#include <stdio.h>
+#include "so_long.h"
 
-t_data parsing(int argc, char **argv, t_data *data)
+t_data	*parsing(int argc, char **argv, t_data *data)
 {
-    size_t  len;
-    int fd;
+	size_t	len;
+	int		fd;
 
-    len = strlen(argv[1]);
-    if (!strncmp(&argv[1][len - 4], ".ber", 4))
-        return (ft_printf("Error\n.ber mauvais")); // a voir pour strerror ou perror.
-    data = node_init(data, argv[1]);
-    ft_fill(data, argv[1]);
-    if (!check_error(data))
-        return (NULL);
-    return (data);
-}
-
-void      ft_fill(t_data data, char *file_name)
-{
-    int fd;
-    int i;
-    int j;
-    char    *str;
-
-    fd = open(file_name, O_RDONLY);
-    if (fd == -1)
-        return (0);
-    i = 1;
-    j = 0;
-    data->hauteur = 0;
-    while (i == 1)
+	len = ft_strlen(argv[1]);
+	if (ft_strncmp(&argv[1][len - 4], ".ber", 4))
     {
-        str = get_next_line(fd);
-        if (!str)
-            break;
-        data->largeur = ft_strlen(str);
-        data->map[j] = str;
-        j++;
+        exit_error("Error\n.ber mauvais", data);
+		return (NULL);
     }
-    close(fd);
-}
-
-int  lines_read(char *file_name)
-{
-    char    *str;
-    int i;
-    int len;
-    int fd;
-
-    len = 0;
-    fd = open(file_name, O_RDONLY);
-    if (fd == -1)
-        return ;
-    i = 1;
-    while (i == 1)
+	// a voir pour strerror ou perror.
+	data = node_init(data, argv[1]);
+    if (!ft_fill(data, argv[1]))
     {
-        str = get_next_line(fd);
-        if (!str)
-            break;
-        free(str);
-        len++;
+        exit_error("Error\nbad fd", data);
+	    return (NULL);
     }
-    close(fd);
-    return (len);
+	if (!check_error(data))
+		return (NULL);
+	return (data);
 }
 
-t_data  node_init(t_data *data, char *file_name)
+int	ft_fill(t_data *data, char *file_name)
+{
+	int		fd;
+	int		i;
+	int		j;
+	char	*str;
+
+	fd = open(file_name, O_RDONLY);
+	if (fd == -1)
+		return (0);
+	i = 1;
+	j = 0;
+	data->hauteur = 0;
+	while (i == 1)
+	{
+		str = get_next_line(fd);
+		if (!str)
+			break ;
+		data->largeur = ft_strlen(str);
+		data->map[j] = str;
+		j++;
+	}
+    data->map[j] = NULL;
+	close(fd);
+    return (1);
+}
+
+int	lines_read(char *file_name)
+{
+	char	*str;
+	int		i;
+	int		len;
+	int		fd;
+
+	len = 0;
+	fd = open(file_name, O_RDONLY);
+	if (fd == -1)
+		return (0);
+	i = 1;
+	while (i == 1)
+	{
+		str = get_next_line(fd);
+		if (!str)
+			break ;
+		free(str);
+		len++;
+	}
+	close(fd);
+	return (len);
+}
+
+t_data	*node_init(t_data *data, char *file_name)
 {
 	int	count_lines;
 
@@ -88,9 +97,10 @@ t_data  node_init(t_data *data, char *file_name)
 	return (data);
 }
 
-int exit_error(char *str, t_data *data)
+int	exit_error(char *str, t_data *data)
 {
-    ft_printf("%s\n", str);
-    free(data);
-    return (0);
+	ft_printf("%s\n", str);
+	if (data)
+		free(data);
+	return (0);
 }

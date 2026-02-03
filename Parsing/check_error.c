@@ -6,22 +6,21 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 06:46:20 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/03 11:34:28 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/03 18:37:23 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// #include "so_long.h"
-#include <fcntl.h>
+#include "so_long.h"
 
 int	check_error(t_data *data)
 {
 	int	i;
 
 	i = 0;
-	while (struc->map[i])
+	while (data->map[i])
 	{
-		if (struc->map[i] && struc->map[i + 1])
-			if (ft_strlen(struc->map[i]) != ft_strlen(struc->map[i + 1]))
+		if (data->map[i] && data->map[i + 1])
+			if (ft_strlen(data->map[i]) != ft_strlen(data->map[i + 1]))
 				return (exit_error("Error\nNot a Rectangle", data));
 		i++;
 	}
@@ -60,6 +59,42 @@ int	check_wall(t_data *data)
 	}
 	return (1);
 }
+
+// int check_wall(t_data *data)
+// {
+//     int i = 0;
+//     int j = 0;
+
+//     while (data->map[i])
+//     {
+//         j = 0;
+//         while (data->map[i][j])
+//         {
+//             // On ignore le \n (et on ajoute le \r pour tester)
+//             if (data->map[i][j] == '\n' || data->map[i][j] == '\r')
+//             {
+//                 j++;
+//                 continue;
+//             }
+
+//             // Verification des bords
+//             if (i == 0 || i == data->hauteur - 1 || j == 0 ||
+//                 (data->map[i][j + 1] == '\n' || data->map[i][j + 1] == '\0' || data->map[i][j + 1] == '\r'))
+//             {
+//                 if (data->map[i][j] != '1')
+//                 {
+//                     // --- DEBUG PRINT ---
+//                     ft_printf("ERREUR detectee a la ligne %d, colonne %d\n", i, j);
+//                     ft_printf("Le caractere fautif est : '%c' (Code ASCII: %d)\n", data->map[i][j], data->map[i][j]);
+//                     return (0);
+//                 }
+//             }
+//             j++;
+//         }
+//         i++;
+//     }
+//     return (1);
+// }
 
 static int	pars_char(t_data *content, int *count, int i)
 {
@@ -105,16 +140,4 @@ int	check_map_data(t_data *data)
 	if (count[0] < 1 || count[1] != 1 || count[2] != 1)
 		return (0);
 	return (1);
-}
-
-int	main(int argc, char **argv)
-{
-	t_data	*data;
-
-	data = NULL;
-	if (argc == 2)
-	{
-		data = parsing(argc, argv, data);
-	}
-	return (0);
 }

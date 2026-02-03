@@ -3,22 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/28 20:08:00 by hassmou           #+#    #+#             */
-/*   Updated: 2026/01/28 21:08:21 by hassmou          ###   ########.fr       */
+/*   Created: 2026/02/03 17:44:07 by hrhalmi           #+#    #+#             */
+/*   Updated: 2026/02/03 18:07:55 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-    if (argc != 2)
-        return (1)
-    else
-    {
-        if (!parsing(argc, argv))
-        return (1);
-    }
+	t_data	*data;
+
+	data = NULL;
+	if (argc == 2)
+	{
+		if (!parsing(argc, argv, data))
+			return (0);
+	}
+	return (1);
 }
