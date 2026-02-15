@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:34:06 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/03 18:16:08 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/15 07:46:21 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <mlx.h>
 
 typedef struct s_nodes
 {
@@ -28,7 +29,22 @@ typedef struct s_nodes
 	int		largeur;
 	int		player_x;
 	int		player_y;
+	int		count_c;
+	void	*mlx_ptr;
+	void	*wind_ptr;
 }			t_data;
+
+typedef struct s_texts
+{
+	void	*wall;
+	void	*player;
+	void	*collectible;
+	void	*exit_close;
+	void	*exit_open;
+	void	*fond;
+	int		largeur;
+	int		hauteur;
+}			t_texts;
 
 t_data			*parsing(int argc, char **argv, t_data *data);
 t_data		*node_init(t_data *data, char *file_name);

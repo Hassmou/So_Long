@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:30:53 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/03 18:35:25 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/15 08:15:57 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,11 @@ t_data	*parsing(int argc, char **argv, t_data *data)
     }
 	if (!check_error(data))
 		return (NULL);
+	if (data->largeur * 64 > 1920 || data->hauteur * 64 > 1080)
+	{
+        exit_error("Error\nLa map est trop grande pour l'écran !\n", data);
+	    return (NULL);
+    }
 	return (data);
 }
 

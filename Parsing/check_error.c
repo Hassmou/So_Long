@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_error.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 06:46:20 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/03 18:37:23 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/15 08:11:34 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,5 +139,6 @@ int	check_map_data(t_data *data)
 	}
 	if (count[0] < 1 || count[1] != 1 || count[2] != 1)
 		return (0);
+	data->count_c = count[0];
 	return (1);
 }
