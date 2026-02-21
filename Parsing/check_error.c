@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 06:46:20 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/15 08:11:34 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/02/20 09:41:49 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,8 @@ int	check_wall(t_data *data)
 				j++;
 				continue ;
 			}
-			if ((i == 0 || i == struc->hauteur - 1 || j == 0 || (data->map[i][j
-						+ 1] == '\n' || data->map[i][j + 1] == '\0')
+			if (((i == 0 || i == struc->hauteur - 1 || j == 0 || (data->map
+					[i][j + 1] == '\n' || data->map[i][j + 1] == '\0'))
 					&& struc->map[i][j] != '1'))
 				return (0);
 			j++;
@@ -59,42 +59,6 @@ int	check_wall(t_data *data)
 	}
 	return (1);
 }
-
-// int check_wall(t_data *data)
-// {
-//     int i = 0;
-//     int j = 0;
-
-//     while (data->map[i])
-//     {
-//         j = 0;
-//         while (data->map[i][j])
-//         {
-//             // On ignore le \n (et on ajoute le \r pour tester)
-//             if (data->map[i][j] == '\n' || data->map[i][j] == '\r')
-//             {
-//                 j++;
-//                 continue;
-//             }
-
-//             // Verification des bords
-//             if (i == 0 || i == data->hauteur - 1 || j == 0 ||
-//                 (data->map[i][j + 1] == '\n' || data->map[i][j + 1] == '\0' || data->map[i][j + 1] == '\r'))
-//             {
-//                 if (data->map[i][j] != '1')
-//                 {
-//                     // --- DEBUG PRINT ---
-//                     ft_printf("ERREUR detectee a la ligne %d, colonne %d\n", i, j);
-//                     ft_printf("Le caractere fautif est : '%c' (Code ASCII: %d)\n", data->map[i][j], data->map[i][j]);
-//                     return (0);
-//                 }
-//             }
-//             j++;
-//         }
-//         i++;
-//     }
-//     return (1);
-// }
 
 static int	pars_char(t_data *content, int *count, int i)
 {

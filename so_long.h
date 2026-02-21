@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:34:06 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/15 07:46:21 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/02/20 08:01:10 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ typedef struct s_texts
 	void	*exit_close;
 	void	*exit_open;
 	void	*fond;
+	int		count_c;
 	int		largeur;
 	int		hauteur;
 }			t_texts;
@@ -55,5 +56,8 @@ int			check_wall(t_data *data);
 int			check_map_data(t_data *data);
 static int	pars_char(t_data *content, int *count, int i);
 int			exit_error(char *str, t_data *data);
+void     put_image(void *mlx, void *wind_ptr, t_data *data, t_texts *texture);
+int load_image(void *mlx, void **image, char *file_name);
+int    init_image(void *mlx, t_texts *data);
 
 #endif
