@@ -6,16 +6,15 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:30:53 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/24 01:25:27 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/24 02:17:15 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-t_data	*parsing(int argc, char **argv, t_data *data)
+t_data	*parsing(char **argv, t_data *data)
 {
 	size_t	len;
-	int		fd;
 
 	len = ft_strlen(argv[1]);
 	if (ft_strncmp(&argv[1][len - 4], ".ber", 4))

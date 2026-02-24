@@ -6,7 +6,7 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:34:06 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/24 01:55:42 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/24 02:21:41 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,17 +46,15 @@ typedef struct s_nodes
 	t_texts	*texture;
 }			t_data;
 
-t_data		*parsing(int argc, char **argv, t_data *data);
+t_data		*parsing(char **argv, t_data *data);
 t_data		*node_init(t_data *data, char *file_name);
 int			lines_read(char *file_name);
 int			ft_fill(t_data *data, char *file_name);
 int			check_error(t_data *data);
 int			check_wall(t_data *data);
 int			check_map_data(t_data *data);
-static int	pars_char(t_data *content, int *count, int i);
 int			exit_error(char *str, t_data *data);
-void		put_image(void *mlx, void *wind_ptr, t_data *data,
-				t_texts *texture);
+void		put_image(t_data *data, t_texts *texture);
 int			load_image(void *mlx, void **image, char *file_name);
 int			init_image(void *mlx, t_texts *data);
 int			close_game(t_data *data);
