@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:30:53 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/20 10:09:38 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/02/24 01:25:27 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,24 +19,25 @@ t_data	*parsing(int argc, char **argv, t_data *data)
 
 	len = ft_strlen(argv[1]);
 	if (ft_strncmp(&argv[1][len - 4], ".ber", 4))
-    {
-        exit_error("Error\n.ber mauvais", data);
+	{
+		exit_error("Error\n.ber mauvais", data);
 		return (NULL);
-    }
+	}
 	// a voir pour strerror ou perror.
 	data = node_init(data, argv[1]);
-    if (!ft_fill(data, argv[1]))
-    {
-        exit_error("Error\nbad fd", data);
-	    return (NULL);
-    }
+	if (!ft_fill(data, argv[1]))
+	{
+		exit_error("Error\nbad fd", data);
+		return (NULL);
+	}
 	if (!check_error(data))
 		return (NULL);
 	if (data->largeur * 64 > 1920 || data->hauteur * 64 > 1080)
 	{
-        exit_error("Error\nLa map est trop grande pour l'écran !\n", data);
-	    return (NULL);
-    }
+		exit_error("Error\nLa map est trop grande pour l'écran !\n", data);
+		return (NULL);
+	}
+	data->count_mouv = 0;
 	return (data);
 }
 
@@ -63,9 +64,9 @@ int	ft_fill(t_data *data, char *file_name)
 		ft_printf("%s", data->map[j]);
 		j++;
 	}
-    data->map[j] = NULL;
+	data->map[j] = NULL;
 	close(fd);
-    return (1);
+	return (1);
 }
 
 int	lines_read(char *file_name)
@@ -97,7 +98,7 @@ t_data	*node_init(t_data *data, char *file_name)
 	int	count_lines;
 
 	count_lines = lines_read(file_name);
-	data =ft_calloc(1, sizeof(t_data));
+	data = ft_calloc(1, sizeof(t_data));
 	data->map = ft_calloc(count_lines + 1, sizeof(char *));
 	data->hauteur = count_lines;
 	return (data);
@@ -106,18 +107,43 @@ t_data	*node_init(t_data *data, char *file_name)
 int	exit_error(char *str, t_data *data)
 {
 	int	i;
-	
-	ft_printf("%s\n", str);
-	if (data && data->map)
+
+	if (str)
+		ft_printf("%s\n", str);
+	if (data)
 	{
 		i = 0;
-		while(data->map[i])
+		if (data->map)
 		{
-			free(data->map[i]);
-			i++;
+			while (data->map[i])
+				free(data->map[i++]);
+			free(data->map);
 		}
-		free(data->map);
+		if (data->texture)
+			destroy_img(data);
+		if (data->mlx_ptr)
+		{
+			mlx_destroy_display(data->mlx_ptr);
+			free(data->mlx_ptr);
+		}
 	}
 	free(data);
 	return (0);
+}
+
+void	destroy_img(t_data *data)
+{
+	if (data->texture->wall)
+		mlx_destroy_image(data->mlx_ptr, data->texture->wall);
+	if (data->texture->player)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player);
+	if (data->texture->collectible)
+		mlx_destroy_image(data->mlx_ptr, data->texture->collectible);
+	if (data->texture->exit_close)
+		mlx_destroy_image(data->mlx_ptr, data->texture->exit_close);
+	if (data->texture->exit_open)
+		mlx_destroy_image(data->mlx_ptr, data->texture->exit_open);
+	if (data->texture->fond)
+		mlx_destroy_image(data->mlx_ptr, data->texture->fond);
+	free(data->texture);
 }

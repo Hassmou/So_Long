@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_error.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 06:46:20 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/20 09:41:49 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/02/24 01:25:42 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,8 @@ int	check_wall(t_data *data)
 				j++;
 				continue ;
 			}
-			if (((i == 0 || i == struc->hauteur - 1 || j == 0 || (data->map
-					[i][j + 1] == '\n' || data->map[i][j + 1] == '\0'))
+			if (((i == 0 || i == struc->hauteur - 1 || j == 0 || (data->map[i][j
+							+ 1] == '\n' || data->map[i][j + 1] == '\0'))
 					&& struc->map[i][j] != '1'))
 				return (0);
 			j++;
@@ -78,6 +78,7 @@ static int	pars_char(t_data *content, int *count, int i)
 			count[2]++;
 			content->player_y = i;
 			content->player_x = j;
+			content->map[i][j] = '0';
 		}
 		else if (c != '1' && c != '0' && c != '\n')
 			return (0);
