@@ -6,7 +6,7 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 17:44:07 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/24 02:46:51 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/02/25 20:19:18 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ int	main(int argc, char **argv) // t_data *data
 		if (!texture)
 			return (exit_error("Error\nMalloc texture a échoué", data));
 		data = parsing(argv, data);
+		if (!data)
+			return (0);
 		data->texture = texture;
 		if (data == NULL)
 			return (1);
@@ -49,7 +51,7 @@ int	main(int argc, char **argv) // t_data *data
 		put_image(data, texture);
 		ft_printf("--- ETAPE 7 : LANCEMENT DU JEU ---\n");
 		mlx_hook(data->wind_ptr, 17, 0, close_game, data);
-		mlx_hook(data->wind_ptr, 3, 1L<<1, keyb_press, data);
+		mlx_hook(data->wind_ptr, 2, 1L<<0, keyb_press, data);
 		mlx_loop(data->mlx_ptr);
 	}
 	return (1);
