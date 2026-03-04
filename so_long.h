@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:34:06 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/24 02:21:41 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/04 07:35:03 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include "libft.h"
 # include <fcntl.h>
 # include <mlx.h>
+#include <stdio.h>
 # include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -25,7 +26,10 @@
 typedef struct s_texts
 {
 	void	*wall;
-	void	*player;
+	void	*player_d1;
+	void	*player_d2;
+	void	*player_g1;
+	void	*player_g2;
 	void	*collectible;
 	void	*exit_close;
 	void	*exit_open;
@@ -39,6 +43,9 @@ typedef struct s_nodes
 	int		largeur;
 	int		player_x;
 	int		player_y;
+	int		player_dir;
+	int		frame_count;
+	int		position_player;
 	int		count_c;
 	int		count_mouv;
 	void	*mlx_ptr;
@@ -55,12 +62,14 @@ int			check_wall(t_data *data);
 int			check_map_data(t_data *data);
 int			exit_error(char *str, t_data *data);
 void		put_image(t_data *data, t_texts *texture);
-int			load_image(void *mlx, void **image, char *file_name);
-int			init_image(void *mlx, t_texts *data);
+int			load_image(void *mlx, void **image, char *file_name, t_data *data);
+int			init_image(void *mlx, t_texts *text, t_data *data);
 int			close_game(t_data *data);
 void		put_img(t_data *data, void *img, int x, int y);
 int			keyb_press(int keyboard, t_data *data);
 void		mouv(int player_y, int player_x, t_data *data);
 void		destroy_img(t_data *data);
+void		mouv_animation(t_data *data);
+int			mouv_player(t_data *data);
 
 #endif

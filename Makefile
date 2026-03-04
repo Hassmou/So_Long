@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+         #
+#    By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/25 20:26:52 by hrhalmi           #+#    #+#              #
-#    Updated: 2026/03/03 15:00:11 by hrhalmi          ###   ########.fr        #
+#    Updated: 2026/03/04 05:29:56 by hassmou          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,7 +39,7 @@ $(NAME) : $(OBJ)
 	make -C $(LIBFT_DIR)
 	make -C $(PRINTF_DIR)
 	make -C $(MLX_DIR)
-	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(FT_PRINTF) $(MLX) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(FT_PRINTF) $(MLX_FLAGS) -o $(NAME)
 
 %.o : %.c
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@

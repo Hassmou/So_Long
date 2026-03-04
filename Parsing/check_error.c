@@ -3,14 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   check_error.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 06:46:20 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/24 01:25:42 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/04 05:38:40 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
+
+static int	line_count(char *str)
+{
+	int	len;
+
+	len = 0;
+	while (str[len] && (str[len] != '\n' && str[len] != '\r'))
+		len++;
+	return (len);
+}
 
 int	check_error(t_data *data)
 {
@@ -20,7 +30,7 @@ int	check_error(t_data *data)
 	while (data->map[i])
 	{
 		if (data->map[i] && data->map[i + 1])
-			if (ft_strlen(data->map[i]) != ft_strlen(data->map[i + 1]))
+			if (line_count(data->map[i]) != line_count(data->map[i + 1]))
 				return (exit_error("Error\nNot a Rectangle", data));
 		i++;
 	}

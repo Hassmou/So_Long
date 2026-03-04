@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:30:53 by hassmou           #+#    #+#             */
-/*   Updated: 2026/02/24 02:17:15 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/04 07:31:45 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,8 +134,14 @@ void	destroy_img(t_data *data)
 {
 	if (data->texture->wall)
 		mlx_destroy_image(data->mlx_ptr, data->texture->wall);
-	if (data->texture->player)
-		mlx_destroy_image(data->mlx_ptr, data->texture->player);
+	if (data->texture->player_d1)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_d1);
+	if (data->texture->player_d2)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_d2);
+	if (data->texture->player_g1)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_g1);
+	if (data->texture->player_g2)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_g2);
 	if (data->texture->collectible)
 		mlx_destroy_image(data->mlx_ptr, data->texture->collectible);
 	if (data->texture->exit_close)

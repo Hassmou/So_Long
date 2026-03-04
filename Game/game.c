@@ -3,43 +3,44 @@
 /*                                                        :::      ::::::::   */
 /*   game.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 10:37:39 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/24 01:25:32 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/04 08:03:28 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 // charger les images dans les pointeurs
-int	init_image(void *mlx, t_texts *data)
+int	init_image(void *mlx, t_texts *text, t_data *data)
 {
-	int	i;
-
-	i = load_image(mlx, &data->wall, "XPM/wall.xpm");
-	if (i == 0)
+	if (!load_image(mlx, &text->wall, "XPM/wall.xpm", data))
 		return (0);
-	i = load_image(mlx, &data->player, "XPM/minigrim_player.xpm");
-	if (i == 0)
+	if (!load_image(mlx, &text->player_d1, "XPM/minigrim_pos_droite.xpm", data))
 		return (0);
-	i = load_image(mlx, &data->exit_close, "XPM/egg_grimsec.xpm");
-	if (i == 0)
+	if (!load_image(mlx, &text->player_g1, "XPM/minigrim_pos_gauche.xpm", data))
 		return (0);
-	i = load_image(mlx, &data->exit_open, "XPM/Grimm.xpm");
-	if (i == 0)
+	if (!load_image(mlx, &text->player_d2, "XPM/minigrim_bat_droite.xpm", data))
 		return (0);
-	i = load_image(mlx, &data->collectible, "XPM/collectible_grimmkin.xpm");
-	if (i == 0)
+	if (!load_image(mlx, &text->player_g2, "XPM/minigrim_bat_gauche.xpm", data))
 		return (0);
-	i = load_image(mlx, &data->fond, "XPM/fond.xpm");
-	if (i == 0)
+	if (!load_image(mlx, &text->exit_close, "XPM/egg_grim.xpm", data))
 		return (0);
+	if (!load_image(mlx, &text->exit_open, "XPM/Grimm.xpm", data))
+		return (0);
+	if (!load_image(mlx, &text->collectible, "XPM/collectible.xpm", data))
+		return (0);
+	if (!load_image(mlx, &text->fond, "XPM/fond.xpm", data))
+		return (0);
+	data->player_dir = 1;
+	data->frame_count = 0;
+	data->position_player = 0;
 	return (1);
 }
 
 // fonction annexe de init_game
-int	load_image(void *mlx, void **image, char *file_name)
+int	load_image(void *mlx, void **image, char *file_name, t_data *data)
 {
 	int	l;
 	int	h;
@@ -47,12 +48,14 @@ int	load_image(void *mlx, void **image, char *file_name)
 	*image = mlx_xpm_file_to_image(mlx, file_name, &l, &h);
 	if (*image == NULL)
 	{
-		ft_printf("Error\nImpossible de charger l'image : %s\n", file_name);
+		exit_error("Error\nImpossible de charger l'image : ", data);
+		ft_printf("%s\n", file_name);
 		return (0);
 	}
 	if (l != 64 || h != 64)
 	{
-		ft_printf("Error\nLa taille de l'image pas bonne : %s\n", file_name);
+		exit_error("Error\nLa taille de l'image pas bonne :", data);
+		ft_printf("%s\n", file_name);
 		return (0);
 	}
 	return (1);
@@ -83,7 +86,7 @@ void	put_image(t_data *data, t_texts *texture)
 		}
 		y++;
 	}
-	put_img(data, texture->player, data->player_x, data->player_y);
+	mouv_animation(data);
 }
 
 int	close_game(t_data *data)
