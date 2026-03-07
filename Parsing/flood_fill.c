@@ -6,7 +6,7 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/07 01:52:13 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/03/07 05:00:54 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/07 21:51:07 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,16 @@ void	fill_flood(t_data *data, t_flood *tmp, int x, int y)
 	if (y < 0 || x < 0 || y >= data->hauteur || x >= data->largeur
 		|| tmp->map[y][x] == '1' || tmp->map[y][x] == 'F')
 		return ;
-	if (tmp->count_e != 0 && tmp->map[y][x] == 'E')
+	if (tmp->count_e == 1 && tmp->map[y][x] == 'E')
 		return ;
 	if (tmp->map[y][x] == 'C')
 		tmp->count_c++;
-	if (tmp->map[y][x] == 'E')
+	if (tmp->count_e == 0 && tmp->map[y][x] == 'E')
+	{
 		tmp->count_e++;
-	else
-		tmp->map[y][x] = 'F';
+		return ;
+	}
+	tmp->map[y][x] = 'F';
 	fill_flood(data, tmp, x + 1, y);
 	fill_flood(data, tmp, x - 1, y);
 	fill_flood(data, tmp, x, y + 1);
