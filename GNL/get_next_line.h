@@ -6,7 +6,7 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 09:31:26 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/24 02:18:06 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/06 23:26:22 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@
 # include <unistd.h> //pour utiliser read
 
 char	*get_next_line(int fd);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-char	*ft_strdup(const char *s);
-size_t	ft_strlen(const char *s);
+char	*ft_substr_other(char const *s, unsigned int start, size_t len);
+char	*ft_strdup_other(const char *s);
+size_t	ft_strlen_other(const char *s);
 char	*ft_strchr_new(const char *s, int c);
 void	ft_strjoin_other(char *stash, char *buff, char *res);
 

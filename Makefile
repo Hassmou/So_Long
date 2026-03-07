@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+         #
+#    By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/25 20:26:52 by hrhalmi           #+#    #+#              #
-#    Updated: 2026/03/04 05:29:56 by hassmou          ###   ########.fr        #
+#    Updated: 2026/03/07 04:55:35 by hrhalmi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = so_long
 
-CC = cc
+CC = cc -g
 CFLAGS = -Wall -Wextra -Werror
 
 LIBFT_DIR = libft/
@@ -21,7 +21,8 @@ MLX_DIR = minilibx-linux/
 GNL = GNL/
 
 SRC = Game/game.c Game/mouvement.c Parsing/check_error.c Parsing/parsing.c \
-	GNL/get_next_line_utils.c GNL/get_next_line.c so_long.c 
+	GNL/get_next_line_utils.c GNL/get_next_line.c so_long.c \
+	Parsing/flood_fill.c
 
 OBJ = $(SRC:.c=.o)
 

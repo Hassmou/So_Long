@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:30:53 by hassmou           #+#    #+#             */
-/*   Updated: 2026/03/04 07:31:45 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/03/07 01:57:11 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ t_data	*parsing(char **argv, t_data *data)
 		exit_error("Error\n.ber mauvais", data);
 		return (NULL);
 	}
-	// a voir pour strerror ou perror.
 	data = node_init(data, argv[1]);
 	if (!ft_fill(data, argv[1]))
 	{
@@ -128,27 +127,4 @@ int	exit_error(char *str, t_data *data)
 	}
 	free(data);
 	return (0);
-}
-
-void	destroy_img(t_data *data)
-{
-	if (data->texture->wall)
-		mlx_destroy_image(data->mlx_ptr, data->texture->wall);
-	if (data->texture->player_d1)
-		mlx_destroy_image(data->mlx_ptr, data->texture->player_d1);
-	if (data->texture->player_d2)
-		mlx_destroy_image(data->mlx_ptr, data->texture->player_d2);
-	if (data->texture->player_g1)
-		mlx_destroy_image(data->mlx_ptr, data->texture->player_g1);
-	if (data->texture->player_g2)
-		mlx_destroy_image(data->mlx_ptr, data->texture->player_g2);
-	if (data->texture->collectible)
-		mlx_destroy_image(data->mlx_ptr, data->texture->collectible);
-	if (data->texture->exit_close)
-		mlx_destroy_image(data->mlx_ptr, data->texture->exit_close);
-	if (data->texture->exit_open)
-		mlx_destroy_image(data->mlx_ptr, data->texture->exit_open);
-	if (data->texture->fond)
-		mlx_destroy_image(data->mlx_ptr, data->texture->fond);
-	free(data->texture);
 }

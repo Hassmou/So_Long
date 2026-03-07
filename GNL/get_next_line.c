@@ -6,7 +6,7 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 09:26:53 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/02/24 02:17:40 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/06 23:26:02 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static char	*ft_clean_stash(char *stash)
 		return (NULL);
 	}
 	str++;
-	new_stash = ft_strdup(str);
+	new_stash = ft_strdup_other(str);
 	free(stash);
 	return (new_stash);
 }
@@ -41,12 +41,12 @@ static char	*ft_set_up_line(char *stash)
 	tmp = ft_strchr_new(stash, '\n');
 	if (tmp != NULL)
 	{
-		count = ft_strlen(tmp);
-		count_start = (ft_strlen(stash) - count) + 1;
+		count = ft_strlen_other(tmp);
+		count_start = (ft_strlen_other(stash) - count) + 1;
 	}
 	else
-		count_start = ft_strlen(stash);
-	old_stash = ft_substr(stash, 0, count_start);
+		count_start = ft_strlen_other(stash);
+	old_stash = ft_substr_other(stash, 0, count_start);
 	return (old_stash);
 }
 
@@ -59,7 +59,7 @@ static char	*ft_fill(char *stash, char *buff)
 	size_stash = 0;
 	if (stash)
 	{
-		size_stash = ft_strlen(stash);
+		size_stash = ft_strlen_other(stash);
 	}
 	new_stash = malloc(sizeof(char) * (BUFFER_SIZE + size_stash + 1));
 	if (!new_stash)

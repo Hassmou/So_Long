@@ -5,62 +5,109 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/03 14:12:07 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/03/03 14:51:44 by hrhalmi          ###   ########.fr       */
+/*   Created: 2026/03/07 01:52:13 by hrhalmi           #+#    #+#             */
+/*   Updated: 2026/03/07 05:00:54 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-int flood_fill(t_data *data)
+char	**init_flood(t_data *data, t_flood *temp)
 {
-    char **map;
+	int	i;
 
+	i = 0;
+	temp->map = malloc(sizeof(char *) * (data->hauteur + 1));
+	if (!temp->map)
+		return (NULL);
+	while (i < data->hauteur)
+	{
+		temp->map[i] = ft_strdup(data->map[i]);
+		i++;
+	}
+	temp->map[i] = NULL;
+	return (temp->map);
 }
 
-char    **copy_map(t_data *data)
+void	fill_flood(t_data *data, t_flood *tmp, int x, int y)
 {
-    char    **map;
-    int     i;
-
-    i = 0;
-    map = malloc(sizeof(char *) * data->hauteur);
-    while(i <= data->hauteur)
-    {
-        map[i] = data->map[i];
-        i++;
-    }
-    return (map);
+	if (y < 0 || x < 0 || y >= data->hauteur || x >= data->largeur
+		|| tmp->map[y][x] == '1' || tmp->map[y][x] == 'F')
+		return ;
+	if (tmp->count_e != 0 && tmp->map[y][x] == 'E')
+		return ;
+	if (tmp->map[y][x] == 'C')
+		tmp->count_c++;
+	if (tmp->map[y][x] == 'E')
+		tmp->count_e++;
+	else
+		tmp->map[y][x] = 'F';
+	fill_flood(data, tmp, x + 1, y);
+	fill_flood(data, tmp, x - 1, y);
+	fill_flood(data, tmp, x, y + 1);
+	fill_flood(data, tmp, x, y - 1);
 }
 
-void    fill(t_data data)
+int	flood_fill(t_data *data)
 {
+	t_flood	*temp;
+	int		i;
 
+	i = 0;
+	temp = NULL;
+	temp = ft_calloc(1, sizeof(t_flood));
+	temp->count_c = 0;
+	temp->count_e = 0;
+	temp->map = init_flood(data, temp);
+	if (!temp)
+	{
+		free_flood(temp);
+		free(temp);
+		return (exit_error("Error\nMalloc temp de t_flood a échoué", data));
+	}
+	fill_flood(data, temp, data->player_x, data->player_y);
+	free_flood(temp);
+	if (temp->count_c != data->count_c || temp->count_e == 0)
+	{
+		free(temp);
+		return (0);
+	}
+	free(temp);
+	return (1);
 }
 
-int main()
+void	free_flood(t_flood *tmp)
 {
-    t_data  *data;
-    int i = 1;
+	int	i;
 
-    data = node_init(data, "./file.ber");
-    // data->map[0] = "111111";
-    
-    // while (data->map[i])
-    // {
-    //     if (!data->map[i + 1])
-    //     {
-    //         map[i] = "111111";
-    //         break;
-    //     }
-    //     map[i] = data->map[i];
-    // }
-    
-    char    **map = copy_map(data);
-    while(map[i])
-    {
-        printf("%s" map[i]);
-        i++;
-    }
-    return (0);
+	i = 0;
+	if (tmp->map)
+	{
+		while (tmp->map[i])
+			free(tmp->map[i++]);
+		free(tmp->map);
+	}
+}
+
+void	destroy_img(t_data *data)
+{
+	if (data->texture->wall)
+		mlx_destroy_image(data->mlx_ptr, data->texture->wall);
+	if (data->texture->player_d1)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_d1);
+	if (data->texture->player_d2)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_d2);
+	if (data->texture->player_g1)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_g1);
+	if (data->texture->player_g2)
+		mlx_destroy_image(data->mlx_ptr, data->texture->player_g2);
+	if (data->texture->collectible)
+		mlx_destroy_image(data->mlx_ptr, data->texture->collectible);
+	if (data->texture->exit_close)
+		mlx_destroy_image(data->mlx_ptr, data->texture->exit_close);
+	if (data->texture->exit_open)
+		mlx_destroy_image(data->mlx_ptr, data->texture->exit_open);
+	if (data->texture->fond)
+		mlx_destroy_image(data->mlx_ptr, data->texture->fond);
+	free(data->texture);
 }

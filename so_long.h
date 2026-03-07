@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:34:06 by hassmou           #+#    #+#             */
-/*   Updated: 2026/03/04 07:35:03 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/03/07 03:10:07 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 # include "libft.h"
 # include <fcntl.h>
 # include <mlx.h>
-#include <stdio.h>
 # include <stddef.h>
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -53,6 +53,13 @@ typedef struct s_nodes
 	t_texts	*texture;
 }			t_data;
 
+typedef struct s_flood
+{
+	char	**map;
+	int		count_c;
+	int		count_e;
+}			t_flood;
+
 t_data		*parsing(char **argv, t_data *data);
 t_data		*node_init(t_data *data, char *file_name);
 int			lines_read(char *file_name);
@@ -71,5 +78,9 @@ void		mouv(int player_y, int player_x, t_data *data);
 void		destroy_img(t_data *data);
 void		mouv_animation(t_data *data);
 int			mouv_player(t_data *data);
+char		**init_flood(t_data *data, t_flood *temp);
+void		fill_flood(t_data *data, t_flood *tmp, int x, int y);
+int			flood_fill(t_data *data);
+void		free_flood(t_flood *tmp);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_error.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 06:46:20 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/03/04 05:38:40 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/03/07 01:51:19 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ int	check_error(t_data *data)
 		return (exit_error("Error\nLa map n'est pas fermé", data));
 	if (!check_map_data(data))
 		return (exit_error("Error\nElements not good", data));
+	if (!flood_fill(data))
+		return (exit_error("Error\nMap pas jouable", data));
 	return (1);
 }
 
