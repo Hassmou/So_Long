@@ -6,7 +6,7 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/23 23:17:24 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/03/07 01:59:36 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/08 02:21:22 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	mouv(int player_y, int player_x, t_data *data)
 int	mouv_player(t_data *data)
 {
 	data->frame_count++;
-	if (data->frame_count > 25000)
+	if (data->frame_count > 4000)
 	{
 		if (data->position_player == 0)
 			data->position_player = 1;
@@ -78,7 +78,7 @@ int	mouv_player(t_data *data)
 
 void	mouv_animation(t_data *data)
 {
-	void *img_player;
+	void	*img_player;
 
 	if (data->player_dir == 1)
 	{
@@ -94,6 +94,5 @@ void	mouv_animation(t_data *data)
 		else
 			img_player = data->texture->player_g2;
 	}
-
 	put_img(data, img_player, data->player_x, data->player_y);
 }

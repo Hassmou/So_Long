@@ -6,7 +6,7 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:34:06 by hassmou           #+#    #+#             */
-/*   Updated: 2026/03/07 21:33:27 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/08 02:09:44 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ typedef struct s_flood
 	int		count_e;
 }			t_flood;
 
-t_data		*parsing(char **argv, t_data *data);
-t_data		*node_init(t_data *data, char *file_name);
+t_data		*parsing(char **argv, t_data *data, size_t len);
+int			node_init(t_data *data, char *file_name);
 int			lines_read(char *file_name);
 int			ft_fill(t_data *data, char *file_name);
 int			check_error(t_data *data);
@@ -82,5 +82,6 @@ char		**init_flood(t_data *data, t_flood *temp);
 void		fill_flood(t_data *data, t_flood *tmp, int x, int y);
 int			flood_fill(t_data *data);
 void		free_flood(t_flood *tmp);
+int			main_game(t_data *data);
 
 #endif

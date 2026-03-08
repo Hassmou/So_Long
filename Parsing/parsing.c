@@ -6,23 +6,24 @@
 /*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:30:53 by hassmou           #+#    #+#             */
-/*   Updated: 2026/03/07 21:57:49 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/03/08 02:18:42 by hrhalmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-t_data	*parsing(char **argv, t_data *data)
+t_data	*parsing(char **argv, t_data *data, size_t len)
 {
-	size_t	len;
-
-	len = ft_strlen(argv[1]);
 	if (ft_strncmp(&argv[1][len - 4], ".ber", 4))
 	{
 		exit_error("Error\n.ber mauvais", data);
 		return (NULL);
 	}
-	data = node_init(data, argv[1]);
+	if (!node_init(data, argv[1]))
+	{
+		exit_error("Error\n Mauvais malloc", data);
+		return (NULL);
+	}
 	if (!ft_fill(data, argv[1]))
 	{
 		exit_error("Error\nbad fd", data);
@@ -91,15 +92,16 @@ int	lines_read(char *file_name)
 	return (len);
 }
 
-t_data	*node_init(t_data *data, char *file_name)
+int	node_init(t_data *data, char *file_name)
 {
 	int	count_lines;
 
 	count_lines = lines_read(file_name);
-	data = ft_calloc(1, sizeof(t_data));
 	data->map = ft_calloc(count_lines + 1, sizeof(char *));
+	if (!data->map)
+		return (0);
 	data->hauteur = count_lines;
-	return (data);
+	return (1);
 }
 
 int	exit_error(char *str, t_data *data)

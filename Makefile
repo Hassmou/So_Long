@@ -6,13 +6,13 @@
 #    By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/25 20:26:52 by hrhalmi           #+#    #+#              #
-#    Updated: 2026/03/07 04:55:35 by hrhalmi          ###   ########.fr        #
+#    Updated: 2026/03/08 01:01:57 by hrhalmi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = so_long
 
-CC = cc -g
+CC = cc -g3
 CFLAGS = -Wall -Wextra -Werror
 
 LIBFT_DIR = libft/
@@ -43,7 +43,7 @@ $(NAME) : $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(FT_PRINTF) $(MLX_FLAGS) -o $(NAME)
 
 %.o : %.c
-	$(CC) $(CFLAGS) $(INC) -c $< -o $@
+	$(CC)  $(CFLAGS) $(INC) -c $< -o $@
 
 clean :
 	rm -f $(OBJ)
