@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mouvement.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/23 23:17:24 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/03/08 02:21:22 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:37:38 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	mouv(int player_y, int player_x, t_data *data)
 int	mouv_player(t_data *data)
 {
 	data->frame_count++;
-	if (data->frame_count > 4000)
+	if (data->frame_count > 40000)
 	{
 		if (data->position_player == 0)
 			data->position_player = 1;

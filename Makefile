@@ -3,17 +3,17 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+         #
+#    By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/25 20:26:52 by hrhalmi           #+#    #+#              #
-#    Updated: 2026/03/08 01:01:57 by hrhalmi          ###   ########.fr        #
+#    Updated: 2026/12/05 21:36:28 by hassmou          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = so_long
 
 CC = cc -g3
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -std=gnu17
 
 LIBFT_DIR = libft/
 PRINTF_DIR = ft_printf/
@@ -39,7 +39,7 @@ all : $(NAME)
 $(NAME) : $(OBJ)
 	make -C $(LIBFT_DIR)
 	make -C $(PRINTF_DIR)
-	make -C $(MLX_DIR)
+	make -C $(MLX_DIR) CC="gcc -std=gnu17"
 	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(FT_PRINTF) $(MLX_FLAGS) -o $(NAME)
 
 %.o : %.c

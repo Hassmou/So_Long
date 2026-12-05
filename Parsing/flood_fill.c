@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flood_fill.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/07 01:52:13 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/03/08 02:19:16 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:25:29 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,7 @@ void	fill_flood(t_data *data, t_flood *tmp, int x, int y)
 int	flood_fill(t_data *data)
 {
 	t_flood	*temp;
-	int		i;
 
-	i = 0;
 	temp = NULL;
 	temp = ft_calloc(1, sizeof(t_flood));
 	temp->count_c = 0;
