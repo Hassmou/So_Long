@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by ilbouidd*
+*This project has been created as part of the 42 curriculum by hrhalmi*
 
 # So_long – 42 Project
 
